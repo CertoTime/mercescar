@@ -68,20 +68,22 @@ header .in>nav a:hover,header .in>nav a[aria-current]{box-shadow:inset 0 -2px 0 
 h1{font-size:clamp(38px,4.7vw,78px);line-height:1.12}
 h1 span{display:block;white-space:nowrap}
 /* abertura centralizada: sobretítulo, título, filete prata, frase, ações e convite para rolar */
-.abre{align-items:center;text-align:center;padding-bottom:clamp(118px,15svh,140px)}
+.abre{align-items:center;text-align:center;padding-top:clamp(28px,4svh,48px);padding-bottom:clamp(104px,13svh,124px)}
+.caixa{background:var(--ink);color:#fff;width:100%;max-width:780px;display:flex;flex-direction:column;align-items:center;padding:clamp(34px,5svh,58px) clamp(24px,3.4vw,56px)}
+.caixa :focus-visible{outline-color:#fff}
 .abre .sob{font-size:15px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--silver);margin-bottom:clamp(16px,2svh,24px)}
 .orn{display:flex;align-items:center;gap:14px;margin-top:clamp(20px,2.6svh,30px);color:var(--silver)}
 .orn::before,.orn::after{content:"";width:clamp(48px,6vw,90px);height:1px;background:currentColor}
 .orn i{display:block;width:7px;height:7px;border:1px solid currentColor;transform:rotate(45deg)}
 .abre .sub{margin-top:clamp(16px,2.2svh,24px);font-size:clamp(20px,1.6vw,24px);line-height:1.5;max-width:38ch;text-wrap:balance}.nw{white-space:nowrap}
 .acts{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:center;margin-top:28px}
-.rolar{position:absolute;left:50%;bottom:clamp(20px,3svh,32px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;width:max-content;max-width:90%;font-size:15px;letter-spacing:.06em;color:var(--silver);text-decoration:none}
-.rolar span{position:relative;width:1px;height:44px;background:rgba(197,202,207,.35)}
-.rolar span::after{content:"";position:absolute;left:-3px;top:0;width:7px;height:7px;border-radius:50%;background:#fff;animation:desce 2s ease-in-out infinite}
-.rolar:hover{color:#fff}
+.rolar{position:absolute;left:50%;bottom:clamp(20px,3svh,32px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;width:max-content;max-width:90%;font-size:15px;letter-spacing:.06em;color:var(--soft);text-decoration:none}
+.rolar span{position:relative;width:1px;height:44px;background:rgba(27,29,32,.25)}
+.rolar span::after{content:"";position:absolute;left:-3px;top:0;width:7px;height:7px;border-radius:50%;background:var(--ink);animation:desce 2s ease-in-out infinite}
+.rolar:hover{color:var(--ink)}
 @keyframes desce{0%{top:0;opacity:0}20%{opacity:1}80%{opacity:1}100%{top:37px;opacity:0}}
-.abre>:not(.rolar){animation:sobe .9s cubic-bezier(.2,.7,.2,1) both}
-.abre>:nth-child(2){animation-delay:.12s}.abre>:nth-child(3){animation-delay:.3s}.abre>:nth-child(4){animation-delay:.42s}.abre>:nth-child(5){animation-delay:.55s}.rolar{animation:surge 1s .9s both}@keyframes surge{from{opacity:0}}
+.caixa>*{animation:sobe .9s cubic-bezier(.2,.7,.2,1) both}
+.caixa>:nth-child(2){animation-delay:.12s}.caixa>:nth-child(3){animation-delay:.3s}.caixa>:nth-child(4){animation-delay:.42s}.caixa>:nth-child(5){animation-delay:.55s}.rolar{animation:surge 1s .9s both}@keyframes surge{from{opacity:0}}
 @keyframes sobe{from{opacity:0;translate:0 18px}}
 .abre .btn,#som{background:var(--silver);color:var(--ink);border-color:var(--silver)}.abre .btn:hover,#som:hover{background:#fff;border-color:#fff}
 .foto img{object-position:46% 74%;animation:chega 2.4s cubic-bezier(.16,.8,.3,1) both}
@@ -189,7 +191,7 @@ footer :focus-visible{outline-color:#fff}
  .p{padding-block:32px}
  #inicio{height:auto}
  .foto{order:-1;grid-column:1/-1;height:clamp(210px,34svh,300px)}.foto img{object-position:50% 76%}
- .abre{grid-column:1/-1;padding-block:30px 40px}
+ .abre{grid-column:1/-1;padding:20px}.caixa{padding:30px 20px 34px}
  h1{font-size:clamp(31px,9.9vw,52px)}.abre .sub{margin-top:14px;font-size:20px}.acts{margin-top:22px}
  .abre .sob{font-size:13px;letter-spacing:.2em}.rolar{display:none}
  #casa .c5{order:-1;grid-column:1/-1}#casa .c4,#casa .c3{grid-column:span 6;height:auto}
@@ -220,7 +222,7 @@ footer :focus-visible{outline-color:#fff}
  .barra a{display:grid;place-items:center;min-height:58px;font-size:16px;font-weight:600;text-decoration:none;border-left:1px solid #4b5157}
  .barra a:first-child{border:0}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.foto img,.abre>*,.rolar span{animation:none}.epoca,.btn,.album figure{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.foto img,.caixa>*,.rolar,.rolar span::after{animation:none}.epoca,.btn,.album figure{transition:none}}
 </style>
 </head>
 <body>
@@ -235,12 +237,13 @@ footer :focus-visible{outline-color:#fff}
 
 <main id="conteudo">
 <section id="inicio" class="mos">
- <div class="p pt e c7 abre">
+ <div class="p br e c7 abre"><div class="caixa">
   <p class="sob">Tradição de família desde 1984</p>
   <h1><span>O cuidado que</span> <span>atravessa gerações</span></h1>
   <span class="orn" aria-hidden="true"><i></i></span>
   <p class="sub">Oficina familiar especializada em <span class="nw">Mercedes-Benz</span>, em Moema, São Paulo.</p>
   <div class="acts"><a class="btn" href="#contato">Fale com nossa equipe</a><a class="lk" href="#historia">Conheça a história</a></div>
+  </div>
   <a class="rolar" href="#casa">Role e conheça de onde vem esse cuidado<span aria-hidden="true"></span></a>
  </div>
  <div class="im c5 foto"><img src="img/abertura.webp" alt="Mercedes-Benz sedã clássico azul-escuro diante de um muro coberto de hera vermelha" width="1700" height="1382" fetchpriority="high"></div>
