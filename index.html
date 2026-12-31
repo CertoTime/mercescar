@@ -143,15 +143,18 @@ img.selo{width:clamp(56px,4.6vw,78px);height:auto;display:block}
 #servicos .im{min-height:clamp(340px,36vw,560px)}#servicos .im img{object-position:50% 70%}
 #servicos h2{font-size:clamp(30px,2.9vw,46px)}#servicos h2+p{margin-top:18px}
 #lista{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-#lista article{padding:clamp(26px,2.8vw,44px) clamp(22px,3vw,50px);display:flex;flex-direction:column;background:var(--stone)}
-#lista article:nth-child(1),#lista article:nth-child(5){background:#fff}
-#lista article:nth-child(3){background:var(--silver)}
-#lista article:nth-child(6){background:var(--ink);color:#fff}
-#lista article:nth-child(6) :focus-visible{outline-color:#fff}
-#lista article:nth-child(3n+1){padding-left:var(--m)}#lista article:nth-child(3n){padding-right:var(--m)}
+#lista{background:#fff;padding-inline:var(--m);padding-block:clamp(10px,1.6vw,26px) clamp(30px,3.4vw,56px)}
+#lista article{position:relative;padding:clamp(26px,2.6vw,40px) clamp(20px,2.4vw,38px);display:flex;flex-direction:column;background:#fff;border-top:1px solid #d9d6cf;transition:background .25s}
+#lista article:not(:nth-child(3n+1)){border-left:1px solid #d9d6cf}
+#lista article::before{content:attr(data-n);font:400 clamp(26px,2.2vw,34px)/1 Marcellus,Georgia,serif;color:#a8802c;margin-bottom:14px}
+#lista article::after{content:"";position:absolute;left:0;top:-1px;width:0;height:2px;background:#a8802c;transition:width .35s}
+#lista article:hover{background:#faf8f3}#lista article:hover::after{width:100%}
+#lista h3{color:var(--ink)}
+#lista article:nth-child(3n+1){padding-left:0}#lista article:nth-child(3n){padding-right:0}
 #lista p{margin-top:9px;flex:1}
-#lista a{align-self:start;margin-top:10px;padding:8px 0;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
-#lista a:hover{text-decoration-thickness:3px}
+#lista a{align-self:start;margin-top:14px;padding:8px 0;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:#a8802c;text-decoration-thickness:1px;text-underline-offset:6px}
+#lista a::after{content:' →';color:#a8802c}
+#lista a:hover{text-decoration-thickness:2px}
 
 /* confiança */
 .estr{min-height:clamp(380px,42vw,640px)}.estr img{object-position:62% 70%}
@@ -225,9 +228,8 @@ footer :focus-visible{outline-color:#fff}
  .cine small{display:block;margin-top:22px;text-align:center}
  #servicos .im{min-height:250px}
  #lista{grid-template-columns:repeat(2,minmax(0,1fr))}
- #lista article:nth-child(n){padding:22px 14px 14px 20px;background:var(--stone)}
- #lista article:nth-child(1),#lista article:nth-child(4){background:#fff}
- #lista article:nth-child(5){background:var(--silver)}#lista article:nth-child(6){background:var(--ink)}
+ #lista{padding-inline:20px}#lista article:nth-child(n){padding:20px 0 16px 14px;border-left:1px solid #d9d6cf}#lista article:nth-child(odd){padding-left:0;padding-right:14px;border-left:0}
+ #lista article::before{font-size:24px;margin-bottom:10px}
  #lista h3{font-size:21px}#lista p{font-size:16px;line-height:1.45}
  .estr{min-height:280px}
  .nota{padding:26px 14px 22px 20px}.nota p{font-size:16px;line-height:1.45}.nota b{font-size:76px}
@@ -337,7 +339,7 @@ const S=[
  ['Climatização e acabamento','Ar-condicionado, tapeçaria, som e acessórios.'],
  ['Cuidados e conveniência','Alinhamento, balanceamento, higienização e lavagem técnica. Leva e traz ou guincho, sob consulta.']];
 const $=i=>document.getElementById(i);
-$('lista').innerHTML=S.map(([n,d],i)=>`<article><h3>${n}</h3><p>${d}</p><a href="#form" data-s="${i}" aria-label="Consultar serviço: ${n}">Consultar serviço</a></article>`).join('');
+$('lista').innerHTML=S.map(([n,d],i)=>`<article data-n="${String(i+1).padStart(2,'0')}"><h3>${n}</h3><p>${d}</p><a href="#form" data-s="${i}" aria-label="Consultar serviço: ${n}">Consultar serviço</a></article>`).join('');
 $('servico').insertAdjacentHTML('beforeend',S.map(([n])=>`<option>${n}</option>`).join('')+'<option>Outro assunto</option>');
 $('lista').addEventListener('click',e=>{const a=e.target.closest('a');if(a){$('servico').value=S[a.dataset.s][0];$('servico').dispatchEvent(new Event('input',{bubbles:true}))}});
 
