@@ -278,7 +278,6 @@ footer :focus-visible{outline-color:#fff}
 <section id="filme"><div class="in cine">
  <h2>Uma família, um ofício, uma marca</h2>
  <div class="tela moldura"><video id="video" muted playsinline preload="metadata" controls aria-label="Filme com a história da Mercescar, de 1958 até hoje"></video><button class="btn" id="som" type="button">Assistir com música</button></div>
- <small>Música: Ária das Variações Goldberg, de J. S. Bach, por Kimiko Ishizaka</small>
 </div></section>
 
 <section id="servicos" class="mos">
@@ -336,18 +335,23 @@ $('lista').innerHTML=S.map(([n,d],i)=>`<article><h3>${n}</h3><p>${d}</p><a href=
 $('servico').insertAdjacentHTML('beforeend',S.map(([n])=>`<option>${n}</option>`).join('')+'<option>Outro assunto</option>');
 $('lista').addEventListener('click',e=>{const a=e.target.closest('a');if(a){$('servico').value=S[a.dataset.s][0];$('servico').dispatchEvent(new Event('input',{bubbles:true}))}});
 
-// Filme: começa sem som ao aparecer na tela (os navegadores só liberam música após um clique) e pausa ao sair
-const v=$('video'),som=$('som'),mq=matchMedia('(max-width:700px)');
-const src=()=>{const f=mq.matches?'mercescar-vertical':'mercescar-horizontal';v.poster=`img/${f}.jpg`;v.src=`video/${f}.mp4`};
-src();mq.addEventListener('change',src);
-let auto=!matchMedia('(prefers-reduced-motion:reduce)').matches,visto=false;
-const play=()=>v.play().catch(()=>{});
-const olho=new IntersectionObserver(([x])=>{visto=x.isIntersecting;if(visto){if(auto&&!v.ended)play()}else if(!v.paused){v.pause();auto=true}},{threshold:.45});
-olho.observe(v);
-v.addEventListener('pause',()=>{if(visto&&!v.ended)auto=false});
-v.addEventListener('volumechange',()=>{som.hidden=!v.muted;som.style.display=v.muted?'':'none'});
-som.addEventListener('click',()=>{v.muted=false;v.volume=1;v.currentTime=0;auto=true;play()});
-
+// Filme: qualquer toque/clique no site libera o som; ao chegar no filme ele começa do início com música
+const hv=document.getElementById('video'),hsom=document.getElementById('som');
+const hmq=matchMedia('(max-width:700px)'),hSrc=()=>{const f=hmq.matches?'mercescar-vertical':'mercescar-horizontal';hv.poster=`img/${f}.jpg`;hv.src=`video/${f}.mp4`};hSrc();hmq.addEventListener('change',hSrc);
+let hLib=false,hVisto=false,hComecou=false,hAuto=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const hPlay=()=>hv.play().catch(()=>{hv.muted=true;hv.play().catch(()=>{})});
+const hSomUi=()=>{hsom.style.display=hv.muted?'':'none'};
+const hLibera=()=>{if(hLib)return;hLib=true;['pointerup','touchend','click','keydown'].forEach(t=>removeEventListener(t,hLibera,true));
+ if(hVisto){hv.muted=false;hv.volume=1;hv.currentTime=0;hPlay()}
+ else{hv.muted=false;hv.volume=1;const pr=hv.play();hv.pause();if(pr)pr.catch(()=>{});hv.currentTime=0}hSomUi()};
+['pointerup','touchend','click','keydown'].forEach(t=>addEventListener(t,hLibera,true));
+const hOlho=new IntersectionObserver(([x])=>{hVisto=x.isIntersecting;
+ if(hVisto){if(!hAuto||hv.ended)return;if(!hComecou){hComecou=true;hv.currentTime=0}hv.muted=!hLib;hPlay()}
+ else if(!hv.paused){hv.pause();hAuto=true}},{threshold:.45});
+hOlho.observe(hv);
+hv.addEventListener('pause',()=>{if(hVisto&&!hv.ended)hAuto=false});
+hv.addEventListener('volumechange',hSomUi);
+hsom.addEventListener('click',()=>{hv.muted=false;hv.volume=1;hv.currentTime=0;hAuto=true;hPlay()});
 // História: carrossel; a barra dos anos acompanha a foto que está à frente
 const hTr=$('trilho'),hS=[...hTr.children],hT=hS.map((_,k)=>$('t'+k));let hAt=0;
 const hIni=()=>parseFloat(getComputedStyle(hTr).scrollPaddingLeft)||0;
