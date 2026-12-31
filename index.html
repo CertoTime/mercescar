@@ -168,7 +168,7 @@ img.selo{width:clamp(56px,4.6vw,78px);height:auto;display:block}
 #contato form input:focus,#contato form select:focus,#contato form textarea:focus{outline:2px solid #c9a45c;outline-offset:1px}
 #contato form .btn{background:#fff;color:#000;border-color:#fff}#contato form .btn:hover{background:var(--silver);border-color:var(--silver)}
 #contato form small{color:#b9bec3}#contato form .err{color:#ffb4ab}
-#contato #pronto{border-top-color:#c9a45c}#contato #pronto pre{background:#24272a;color:#fff}
+#contato #pronto{border-top-color:#c9a45c}#contato #pronto #wa{background:#25D366;border-color:#25D366;color:#fff}#contato #pronto #copiar{background:transparent;color:#fff;border-color:#fff}#contato #pronto pre{background:#24272a;color:#fff}
 #contato form :focus-visible{outline-color:#c9a45c}
 @media(min-width:701px) and (max-width:940px){#contato form{border-top:0}}
 
@@ -375,11 +375,11 @@ footer :focus-visible{outline-color:#fff}
   <label for="modelo">Modelo e ano (opcional)<input id="modelo" name="modelo"></label>
   <label class="w" for="servico">Serviço de interesse<select id="servico" name="servico" required><option value="">Selecione</option></select><span class="err" id="e-servico"></span></label>
   <label class="w" for="msg">Mensagem (opcional)<textarea id="msg" name="msg"></textarea></label>
-  <button class="btn w" type="submit">Preparar mensagem</button>
-  <small class="w">Seus dados não são enviados nem armazenados por este site. A mensagem é montada aqui para você copiar e enviar à equipe.</small>
+  <button class="btn w" type="submit">Preparar mensagem e enviar no WhatsApp</button>
+  <small class="w">Ao tocar no botão, o WhatsApp da Mercescar abre com a sua mensagem pronta, é só enviar. Seus dados não são armazenados por este site.</small>
   <div id="pronto" hidden tabindex="-1"><strong>Mensagem pronta</strong><pre id="texto"></pre>
    <button class="btn" type="button" id="copiar">Copiar mensagem</button>
-   <span id="aviso" role="status">Copie e envie pelo Instagram <a href="https://www.instagram.com/mercescar/" target="_blank" rel="noopener">@mercescar</a>, ou ligue para <span style="white-space:nowrap">(11) 5533-4701</span>.</span></div>
+   <a class="btn" id="wa" href="https://wa.me/5511949700888" target="_blank" rel="noopener">Abrir no WhatsApp</a><span id="aviso" role="status">Se o WhatsApp não abriu sozinho, toque em “Abrir no WhatsApp”.</span></div>
  </form>
 </section>
 </main>
@@ -389,7 +389,7 @@ footer :focus-visible{outline-color:#fff}
  <p>Centro Automotivo Mercescar Ltda.<br>CNPJ 07.770.700/0001-04<br>Av. dos Imarés, 759, São Paulo, SP</p>
  <p class="legal">Oficina independente especializada em Mercedes-Benz, sem vínculo com a fabricante. Mercedes-Benz é marca de seu respectivo titular, citada apenas para identificar os veículos atendidos. <span id="previa">Proposta de site em prévia, para aprovação da Mercescar.</span></p>
 </div></footer>
-<div class="barra"><a href="tel:+551155334701">Ligar</a><a href="https://www.google.com/maps/dir/?api=1&destination=Av.+dos+Imar%C3%A9s%2C+759%2C+S%C3%A3o+Paulo+-+SP%2C+04085-001" target="_blank" rel="noopener">Como chegar</a><a href="#form">Mensagem</a></div>
+<div class="barra"><a href="tel:+551155334701">Ligar</a><a href="https://www.google.com/maps/dir/?api=1&destination=Av.+dos+Imar%C3%A9s%2C+759%2C+S%C3%A3o+Paulo+-+SP%2C+04085-001" target="_blank" rel="noopener">Como chegar</a><a href="https://wa.me/5511949700888?text=Ol%C3%A1%2C%20equipe%20Mercescar!" target="_blank" rel="noopener">Mensagem</a></div>
 
 <script>
 {
@@ -492,7 +492,7 @@ $('form').addEventListener('submit',e=>{e.preventDefault();
  const ok=[erro('nome',g('nome').length<3?'Informe seu nome.':''),erro('fone',/^[1-9]\d{9,10}$/.test(n)?'':'Informe o telefone com DDD.'),erro('servico',g('servico')?'':'Escolha um serviço.')];
  if(ok.includes(false)){$('pronto').hidden=true;$(['nome','fone','servico'][ok.indexOf(false)]).focus();return}
  $('texto').textContent=['Olá, equipe Mercescar!',`Meu nome é ${g('nome')}.`,`Serviço de interesse: ${g('servico')}`,g('modelo')&&`Veículo: ${g('modelo')}`,g('msg')&&`Mensagem: ${g('msg')}`,`Telefone para retorno: ${g('fone')}`].filter(Boolean).join('\n');
- $('copiar').textContent='Copiar mensagem';$('pronto').hidden=false;$('pronto').focus()});
+ const _w='https://wa.me/5511949700888?text='+encodeURIComponent($('texto').textContent);$('wa').href=_w;$('copiar').textContent='Copiar mensagem';$('pronto').hidden=false;$('pronto').focus();const _j=window.open(_w,'_blank');if(!_j)location.href=_w});
 $('copiar').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('texto').textContent);$('copiar').textContent='Mensagem copiada'}
  catch{getSelection().selectAllChildren($('texto'));$('copiar').textContent='Texto selecionado: copie manualmente'}});
 }
