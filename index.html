@@ -62,7 +62,7 @@ header .in>nav a:hover,header .in>nav a[aria-current]{box-shadow:inset 0 -2px 0 
 .pt :focus-visible{outline-color:#fff}
 .im{position:relative;overflow:hidden;background:var(--steel)}
 .im>img,.im figure,.im figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0}
-.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c7{grid-column:span 7}.c8{grid-column:span 8}.c9{grid-column:span 9}
+.c3{grid-column:span 3}.c6{grid-column:span 6}.c4{grid-column:span 4}.c5{grid-column:span 5}.c7{grid-column:span 7}.c8{grid-column:span 8}.c9{grid-column:span 9}
 
 #inicio{height:clamp(580px,calc(100svh - 150px),740px)}
 h1{font-size:clamp(38px,4.7vw,78px);line-height:1.12}
@@ -91,7 +91,8 @@ h1 span{display:block;white-space:nowrap}
 @keyframes chega{from{transform:scale(1.09)}}
 
 #casa{min-height:clamp(300px,26vw,420px)}
-#casa .eq{aspect-ratio:1315/1196}#casa .eq img{object-position:50% 60%}
+#casa{min-height:0}#casa .eq{min-height:calc(50vw / 1.6096)}#casa .eq img{object-position:50% 50%}
+#casa .oficio .ser{font-size:clamp(22px,2.05vw,34px)}#casa .marcos{padding-block:clamp(24px,2.6vw,44px)}#casa .marcos dd{font-size:16px;line-height:1.4}
 #casa .ser{font-size:clamp(26px,2.75vw,42px);line-height:1.25}
 .oficio{align-items:center;text-align:center;color:#000}.oficio .ser{max-width:22ch;text-wrap:balance}
 #casa dl{margin:0}
@@ -190,7 +191,7 @@ footer :focus-visible{outline-color:#fff}
  header .in>nav{display:none}#menu{display:flex}
  header .in{height:72px}.brand img{height:52px}.brand span{font-size:22px}
  #inicio{height:auto;min-height:540px}.foto img{object-position:47% 74%}
- #casa .marcos{grid-column:span 5}#casa .oficio{grid-column:span 7}#casa .eq{grid-column:1/-1}
+ #casa .marcos{grid-column:span 5}#casa .oficio{grid-column:span 7}#casa .eq{grid-column:1/-1;min-height:0;aspect-ratio:1315/817}#casa .oficio .ser{font-size:clamp(24px,3.2vw,32px)}
  .cita,.estr,#servicos .c4,#servicos .c8,.fatos{grid-column:1/-1}
  .cita,.fatos{padding-left:var(--m)}
  .nota,.vol{grid-column:span 6}
@@ -259,9 +260,9 @@ footer :focus-visible{outline-color:#fff}
 </section>
 
 <section id="casa" class="mos">
- <div class="p pt e c4 marcos"><dl><div><dt>1958</dt><dd>Pedro Mian entra na Mercedes-Benz do Brasil</dd></div><div><dt>1984</dt><dd>Desde quando conta a tradição da casa</dd></div><div><dt>Hoje</dt><dd>A família segue à frente da oficina</dd></div></dl></div>
- <div class="p br c4 oficio"><p class="ser">Um ofício que começou dentro da fábrica da <span class="nw">Mercedes-Benz</span> e passou de pai para filhos.</p></div>
- <div class="im c4 eq"><img src="img/equipe.webp" alt="Equipe reunida na entrada de uma oficina, ao lado de um Mercedes, em foto de época" width="1315" height="1196" loading="lazy"></div>
+ <div class="p pt e c3 marcos"><dl><div><dt>1958</dt><dd>Pedro Mian entra na <span class="nw">Mercedes-Benz</span> do Brasil</dd></div><div><dt>1984</dt><dd>Desde quando conta a tradição da casa</dd></div><div><dt>Hoje</dt><dd>A família segue à frente da oficina</dd></div></dl></div>
+ <div class="p br c3 oficio"><p class="ser">Um ofício que começou dentro da fábrica da <span class="nw">Mercedes-Benz</span> e passou de pai para filhos.</p></div>
+ <div class="im c6 eq"><img src="img/equipe.webp" alt="Equipe reunida na entrada de uma oficina, ao lado de um Mercedes, em foto de época" width="1315" height="817" loading="lazy"></div>
 </section>
 
 <section id="historia"><div class="in hist-top">
