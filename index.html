@@ -161,6 +161,23 @@ img.selo{width:clamp(56px,4.6vw,78px);height:auto;display:block}
 .svc{grid-column:1/-1;position:relative}.svc .seta{top:calc(22px + var(--imh,180px) / 2)}.svc .ant{left:10px}.svc .prox{right:10px}.svc .seta{background:#17191b;border-color:rgba(255,255,255,.9);opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 @media(min-width:701px){.svc .seta{display:none!important}}
 @media(max-width:700px){#servicos .sv-top{padding:30px 20px 0}}
+#selos{background:var(--ink);color:#fff;padding-block:clamp(52px,6vw,96px);text-align:center}
+#selos .sel-ey{font:600 13px/1.4 "Source Sans 3",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#c9a45c}
+#selos h2{margin:10px auto 0;max-width:760px;font-size:clamp(28px,2.8vw,44px)}
+.selos{list-style:none;margin:clamp(36px,4vw,60px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.selos li{display:flex;flex-direction:column;align-items:center;isolation:isolate}.selo-m b.pq{font-size:clamp(25px,2.2vw,33px)}
+.selo-m{position:relative;width:clamp(118px,10vw,148px);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #c9a45c;box-shadow:inset 0 0 0 6px var(--ink),inset 0 0 0 7px rgba(201,164,92,.55);background:radial-gradient(circle at 50% 35%,#24272a,#17191b 70%)}
+.selo-m::before,.selo-m::after{content:"";position:absolute;bottom:-24px;width:24px;height:40px;background:#a8802c;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);z-index:-1}
+.selo-m::before{left:calc(50% - 26px);transform:rotate(14deg)}.selo-m::after{right:calc(50% - 26px);transform:rotate(-14deg)}
+.selo-m b{font:400 clamp(30px,2.7vw,40px)/1 Marcellus,Georgia,serif;color:#fff}
+.selo-m i{font-style:normal;font:600 12px/1.2 "Source Sans 3",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#c9a45c;margin-top:6px}
+.selos h3{margin-top:40px;font-size:clamp(19px,1.5vw,22px);color:#fff}
+.selos p{margin-top:6px;max-width:260px;color:#c9cdd1;font-size:16px;line-height:1.45}
+.sel-cta{margin-top:clamp(40px,4.4vw,64px);padding-top:clamp(28px,3vw,40px);border-top:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;align-items:center;gap:18px}
+.sel-cta p{font:400 clamp(20px,1.7vw,26px)/1.3 Marcellus,Georgia,serif;max-width:640px}
+#selos .btn{background:#fff;color:#000;border-color:#fff}#selos .btn:hover{background:var(--silver);border-color:var(--silver)}
+@media(max-width:700px){.selos{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 14px}.selos p{font-size:15px}#selos .in{padding-inline:20px}}
+
 @media(max-width:700px){#confianca .nota,#confianca .mapa{grid-column:1/-1}#confianca .mapa{min-height:300px}}
 #servicos .sv-top{position:relative;color:#fff;background:#17191b url(img/galpao.webp) center 68%/cover;padding:clamp(64px,7vw,112px) var(--m)}#servicos .sv-top::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,25,27,.94) 0%,rgba(23,25,27,.8) 42%,rgba(23,25,27,.3) 100%)}#servicos .sv-top>*{position:relative}#servicos .sv-top p{color:#e6e6e6}@media(max-width:700px){#servicos .sv-top{padding:46px 20px}#servicos .sv-top::before{background:rgba(23,25,27,.78)}}
 
@@ -306,10 +323,16 @@ footer :focus-visible{outline-color:#fff}
 <section id="confianca" class="mos">
  <div class="im c6 estr"><img src="img/equipe-servico.webp" alt="Equipe da oficina, de macacão, reunida em volta de um Mercedes-Benz com o capô aberto, em foto de época" width="1381" height="1139" loading="lazy"></div>
  <div class="p pt d c6 cita"><blockquote><p class="ser">A Mercescar “investe maciçamente em treinamento dos funcionários”.</p><cite>Revista O Mecânico, 29 de fevereiro de 2008<br><a class="lk" href="https://omecanico.com.br/materia-reparadores-fazem-balanco-de-2007/" target="_blank" rel="noopener">Ler a reportagem</a></cite></blockquote></div>
- <div class="p br e c4 nota"><span class="est" aria-label="Nota 4,8 de 5">★★★★★</span><b>4,8</b><p>de 5 no Google, em 49 avaliações. Clientes destacam a atenção aos detalhes, o atendimento e a honestidade nos orçamentos.</p><a class="lk" href="https://www.google.com/maps/search/?api=1&query=Centro+Automotivo+Mercescar+S%C3%A3o+Paulo&query_place_id=ChIJH4_qLg1azpQRT4ZbPzzXUJg" target="_blank" rel="noopener">Ler as avaliações</a></div>
- <div class="im c4 vol mapa"><iframe src="https://www.google.com/maps?q=Centro+Automotivo+Mercescar,+Av.+dos+Imar%C3%A9s,+759,+S%C3%A3o+Paulo&hl=pt-BR&z=16&output=embed" title="Mapa do Google com a localização da Mercescar" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
- <div class="p br d c4 fatos"><h2>A reputação de quem permanece</h2><dl><div><dt>Diagnóstico informatizado</dt><dd>Investigação das falhas com apoio de equipamento.</dd></div><div><dt>Oficina ZF [pro]Tech</dt><dd>Integrante da rede de oficinas da ZF Aftermarket.</dd></div><div><dt>O padrão da montadora</dt><dd>Manutenção alinhada às recomendações do fabricante.</dd></div></dl></div>
+ <div class="p br e c5 nota"><span class="est" aria-label="Nota 4,8 de 5">★★★★★</span><b>4,8</b><p>de 5 no Google, em 49 avaliações. Clientes destacam a atenção aos detalhes, o atendimento e a honestidade nos orçamentos.</p><a class="lk" href="https://www.google.com/maps/search/?api=1&query=Centro+Automotivo+Mercescar+S%C3%A3o+Paulo&query_place_id=ChIJH4_qLg1azpQRT4ZbPzzXUJg" target="_blank" rel="noopener">Ler as avaliações</a></div>
+ <div class="im c7 vol mapa"><iframe src="https://www.google.com/maps?q=Centro+Automotivo+Mercescar,+Av.+dos+Imar%C3%A9s,+759,+S%C3%A3o+Paulo&hl=pt-BR&z=16&output=embed" title="Mapa do Google com a localização da Mercescar" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
 </section>
+
+<section id="selos"><div class="in">
+ <p class="sel-ey">Por que confiar seu Mercedes à Mercescar</p>
+ <h2>Quatro motivos para deixar seu carro em boas mãos</h2>
+ <ul class="selos"><li><span class="selo-m" aria-hidden="true"><b>40+</b><i>anos</i></span><h3>Tradição de família</h3><p>Cuidando de Mercedes-Benz desde 1984, de pai para filhos.</p></li><li><span class="selo-m" aria-hidden="true"><b>4,8</b><i>★★★★★</i></span><h3>Nota no Google</h3><p>49 avaliações de clientes que já deixaram o carro aqui.</p></li><li><span class="selo-m" aria-hidden="true"><b>ZF</b><i>[pro]Tech</i></span><h3>Rede ZF Aftermarket</h3><p>Oficina integrante da rede de oficinas da ZF.</p></li><li><span class="selo-m" aria-hidden="true"><b class="pq">100%</b><i>Mercedes</i></span><h3>Especialistas na marca</h3><p>Formação que começou dentro da fábrica da Mercedes-Benz.</p></li></ul>
+ <div class="sel-cta"><p>Ainda com alguma dúvida? Converse com quem vai cuidar do seu carro.</p><a class="btn" href="#contato">Fale com nossa equipe</a></div>
+</div></section>
 
 <section id="contato" class="mos">
  <div class="p pr e ende"><h2>Estamos em Moema, São Paulo</h2><p class="end">Av. dos Imarés, 759<br>São Paulo, SP, 04085-001</p><div class="acts"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Av.+dos+Imar%C3%A9s%2C+759%2C+S%C3%A3o+Paulo+-+SP%2C+04085-001" target="_blank" rel="noopener">Como chegar</a><a class="lk" href="https://www.instagram.com/mercescar/" target="_blank" rel="noopener">Instagram @mercescar</a></div></div>
