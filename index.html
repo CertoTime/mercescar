@@ -374,6 +374,16 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
 if(location.hash)history.replaceState(null,'',location.pathname+location.search);
 scrollTo(0,0);addEventListener('pageshow',()=>scrollTo(0,0));addEventListener('load',()=>setTimeout(()=>scrollTo(0,0),0));
 hsom.addEventListener('click',()=>{hv.muted=false;hv.volume=1;hv.currentTime=0;hAuto=true;hPlay()});
+// Zoom: sem zoom com dois toques; pinça com dois dedos aproxima e, ao soltar, volta ao normal
+document.documentElement.style.touchAction='pan-x pan-y';
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+let zUlt=0;document.addEventListener('touchend',e=>{if(e.touches.length)return;const ag=Date.now();if(ag-zUlt<320&&!e.target.closest('a,button,input,select,textarea,label,video'))e.preventDefault();zUlt=ag},{passive:false});
+{const zM=document.querySelector('main');let z0=0,zC=null,zS=1;
+const zD=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY),zP=t=>({x:(t[0].clientX+t[1].clientX)/2,y:(t[0].clientY+t[1].clientY)/2});
+document.addEventListener('touchstart',e=>{if(e.touches.length!==2)return;z0=zD(e.touches);zC=zP(e.touches);const r=zM.getBoundingClientRect();zM.style.transition='none';zM.style.transformOrigin=`${zC.x-r.left}px ${zC.y-r.top}px`;zM.style.willChange='transform'},{passive:true});
+document.addEventListener('touchmove',e=>{if(e.touches.length!==2||!z0)return;e.preventDefault();const c=zP(e.touches);zS=Math.min(4,Math.max(1,zD(e.touches)/z0));zM.style.transform=`translate(${c.x-zC.x}px,${c.y-zC.y}px) scale(${zS})`},{passive:false});
+const zFim=e=>{if(!z0||e.touches.length>=2)return;z0=0;zS=1;zM.style.transition='transform .3s ease';zM.style.transform='';setTimeout(()=>{if(!z0){zM.style.willChange='';zM.style.transition=''}},320)};
+document.addEventListener('touchend',zFim,{passive:true});document.addEventListener('touchcancel',zFim,{passive:true})}
 // Serviços: setas do carrossel no celular
 const sL=document.getElementById('lista'),sA=document.getElementById('svAnt'),sP=document.getElementById('svProx');
 const sStep=()=>{const c=sL.children;return c.length>1?c[1].offsetLeft-c[0].offsetLeft:sL.clientWidth};
