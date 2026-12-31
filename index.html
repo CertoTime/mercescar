@@ -157,6 +157,10 @@ img.selo{width:clamp(56px,4.6vw,78px);height:auto;display:block}
 #lista a::after{content:' →';color:#a8802c}
 #lista a:hover{text-decoration-thickness:2px}
 @media(min-width:701px) and (max-width:1100px){#lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#servicos .sv-top{grid-column:1/-1;background:#fff;color:var(--ink);padding:clamp(40px,4.2vw,68px) var(--m) 0}#servicos .sv-top p{margin-top:12px;max-width:620px;color:#3d4247}
+.svc{grid-column:1/-1;position:relative}.svc .seta{top:calc(22px + var(--imh,180px) / 2)}.svc .ant{left:10px}.svc .prox{right:10px}.svc .seta{background:#17191b;border-color:rgba(255,255,255,.9);opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+@media(min-width:701px){.svc .seta{display:none!important}}
+@media(max-width:700px){#servicos .sv-top{padding:30px 20px 0}}
 
 /* confiança */
 .estr{min-height:clamp(380px,42vw,640px)}.estr img{object-position:62% 70%}
@@ -291,9 +295,8 @@ footer :focus-visible{outline-color:#fff}
 </div></section>
 
 <section id="servicos" class="mos">
- <div class="p pt e c4"><h2>Seu Mercedes em boas mãos</h2><p>Manutenção e reparação de automóveis Mercedes-Benz. Escolha um serviço para começar a conversa.</p></div>
- <div class="im c8"><img src="img/galpao.webp" alt="Mercedes-Benz clássicos enfileirados em um galpão iluminado" loading="lazy"></div>
- <div id="lista"></div>
+ <div class="sv-top"><h2>Conheça nossos serviços</h2><p>Manutenção e reparação de automóveis <span class="nw">Mercedes-Benz</span>. Escolha um serviço para começar a conversa.</p></div>
+ <div class="svc"><div id="lista"></div><button type="button" class="seta ant" id="svAnt" aria-label="Serviço anterior" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="seta prox" id="svProx" aria-label="Próximo serviço"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </section>
 
 <section id="confianca" class="mos">
@@ -370,6 +373,12 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
 if(location.hash)history.replaceState(null,'',location.pathname+location.search);
 scrollTo(0,0);addEventListener('pageshow',()=>scrollTo(0,0));addEventListener('load',()=>setTimeout(()=>scrollTo(0,0),0));
 hsom.addEventListener('click',()=>{hv.muted=false;hv.volume=1;hv.currentTime=0;hAuto=true;hPlay()});
+// Serviços: setas do carrossel no celular
+const sL=document.getElementById('lista'),sA=document.getElementById('svAnt'),sP=document.getElementById('svProx');
+const sStep=()=>{const c=sL.children;return c.length>1?c[1].offsetLeft-c[0].offsetLeft:sL.clientWidth};
+const sUpd=()=>{const mx=sL.scrollWidth-sL.clientWidth;sA.hidden=sL.scrollLeft<8;sP.hidden=sL.scrollLeft>mx-8;const im=sL.querySelector('img');if(im&&im.offsetHeight)sL.parentNode.style.setProperty('--imh',im.offsetHeight+'px')};
+sA.addEventListener('click',()=>sL.scrollBy({left:-sStep(),behavior:'smooth'}));sP.addEventListener('click',()=>sL.scrollBy({left:sStep(),behavior:'smooth'}));
+sL.addEventListener('scroll',sUpd,{passive:true});addEventListener('resize',sUpd);addEventListener('load',sUpd);sL.querySelectorAll('img').forEach(i=>i.addEventListener('load',sUpd));sUpd();
 // História: carrossel; a barra dos anos acompanha a foto que está à frente
 const hTr=$('trilho'),hS=[...hTr.children],hT=hS.map((_,k)=>$('t'+k));let hAt=0;
 const hIni=()=>parseFloat(getComputedStyle(hTr).scrollPaddingLeft)||0;
