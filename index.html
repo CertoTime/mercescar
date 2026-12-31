@@ -161,6 +161,16 @@ img.selo{width:clamp(56px,4.6vw,78px);height:auto;display:block}
 .svc{grid-column:1/-1;position:relative}.svc .seta{top:calc(22px + var(--imh,180px) / 2)}.svc .ant{left:10px}.svc .prox{right:10px}.svc .seta{background:#17191b;border-color:rgba(255,255,255,.9);opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 @media(min-width:701px){.svc .seta{display:none!important}}
 @media(max-width:700px){#servicos .sv-top{padding:30px 20px 0}}
+#contato form{background:var(--ink);color:#fff;border-left:0}
+#contato form h3{color:#fff}#contato form label{color:#e6e6e6}
+#contato form input,#contato form select,#contato form textarea{border-color:#fff}
+#contato form input:focus,#contato form select:focus,#contato form textarea:focus{outline:2px solid #c9a45c;outline-offset:1px}
+#contato form .btn{background:#fff;color:#000;border-color:#fff}#contato form .btn:hover{background:var(--silver);border-color:var(--silver)}
+#contato form small{color:#b9bec3}#contato form .err{color:#ffb4ab}
+#contato #pronto{border-top-color:#c9a45c}#contato #pronto pre{background:#24272a;color:#fff}
+#contato form :focus-visible{outline-color:#c9a45c}
+@media(min-width:701px) and (max-width:940px){#contato form{border-top:0}}
+
 .contatos{display:flex;flex-direction:column;justify-content:center;padding-block:clamp(44px,5vw,80px)}
 .ct-ey{font:600 13px/1.4 "Source Sans 3",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#a8802c}
 .contatos h2{margin-top:8px;font-size:clamp(30px,2.9vw,46px)}
