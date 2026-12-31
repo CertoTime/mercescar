@@ -161,6 +161,7 @@ img.selo{width:clamp(56px,4.6vw,78px);height:auto;display:block}
 .svc{grid-column:1/-1;position:relative}.svc .seta{top:calc(22px + var(--imh,180px) / 2)}.svc .ant{left:10px}.svc .prox{right:10px}.svc .seta{background:#17191b;border-color:rgba(255,255,255,.9);opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 @media(min-width:701px){.svc .seta{display:none!important}}
 @media(max-width:700px){#servicos .sv-top{padding:30px 20px 0}}
+@media(max-width:700px){body footer .in{grid-template-columns:auto minmax(0,1fr);gap:12px 16px}body footer img{height:52px}body footer{font-size:14px;padding-top:20px}}
 #contato form{background:var(--ink);color:#fff;border-left:0}
 #contato form h3{color:#fff}#contato form label{color:#e6e6e6}
 #contato form input,#contato form select,#contato form textarea{border-color:#fff}
@@ -239,13 +240,13 @@ form small{font-size:15px;color:var(--soft)}
 #pronto[hidden]{display:none}
 #pronto pre{margin:0;padding:18px;background:var(--stone);font:17px/1.5 "Source Sans 3",system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
 
-footer{background:var(--ink);color:#fff;font-size:16px;padding-block:44px 34px;border-top:1px solid #4b5157}
-footer .in{max-width:none;display:grid;grid-template-columns:auto 1fr auto;gap:36px 52px;align-items:center}
-footer img{height:120px;width:auto}
+footer{background:var(--ink);color:#fff;font-size:15px;padding-block:26px 22px;border-top:1px solid #4b5157}
+footer .in{max-width:none;display:grid;grid-template-columns:auto 1fr;gap:16px 28px;align-items:center}
+footer img{height:64px;width:auto}
 footer nav{display:grid;grid-template-columns:auto auto;gap:2px 36px}
 footer nav a{padding:7px 0}
 footer :focus-visible{outline-color:#fff}
-.legal{grid-column:1/-1;border-top:1px solid #4b5157;padding-top:20px;font-size:15px}
+.legal{grid-column:1/-1;border-top:1px solid #4b5157;padding-top:14px;font-size:13px;line-height:1.5;color:#b9bec3}
 
 @media(max-width:940px){
  html{scroll-padding-top:72px}
@@ -386,7 +387,6 @@ footer :focus-visible{outline-color:#fff}
 <footer><div class="in">
  <img src="img/logo.svg" alt="Mercescar" width="114" height="120">
  <p>Centro Automotivo Mercescar Ltda.<br>CNPJ 07.770.700/0001-04<br>Av. dos Imarés, 759, São Paulo, SP</p>
- <nav aria-label="Rodapé"><a href="#historia">Nossa história</a><a href="#filme">O filme</a><a href="#servicos">Serviços</a><a href="#confianca">Confiança</a><a href="#contato">Contato</a></nav>
  <p class="legal">Oficina independente especializada em Mercedes-Benz, sem vínculo com a fabricante. Mercedes-Benz é marca de seu respectivo titular, citada apenas para identificar os veículos atendidos. As fotos de carros clássicos em cor são ilustrativas: Luca Hooijer, Vitali Adutskevich, Tim Meyer e dole777, no Unsplash. Avaliação do Google consultada em 30/12/2026. <span id="previa">Proposta de site em prévia, para aprovação da Mercescar.</span></p>
 </div></footer>
 <div class="barra"><a href="tel:+551155334701">Ligar</a><a href="https://www.google.com/maps/dir/?api=1&destination=Av.+dos+Imar%C3%A9s%2C+759%2C+S%C3%A3o+Paulo+-+SP%2C+04085-001" target="_blank" rel="noopener">Como chegar</a><a href="#form">Mensagem</a></div>
