@@ -106,10 +106,11 @@ img.selo{width:clamp(56px,4.6vw,78px);height:auto;display:block}
 .anos button{background:none;border:0;padding:14px 0 16px;text-align:left;font:400 clamp(20px,2vw,30px)/1.1 Marcellus,Georgia,serif;color:#a8802c;cursor:pointer;margin-bottom:-1px;border-bottom:4px solid transparent;transition:border-color .25s}
 .anos button[aria-current=true]{border-color:#a8802c}
 .carro{position:relative;margin-top:clamp(20px,2.2vw,32px)}
-.trilho{display:flex;gap:clamp(18px,2.6vw,44px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-inline:var(--m);scroll-padding-inline:var(--m);scrollbar-width:none;overscroll-behavior-x:contain}
+.trilho{--g:clamp(18px,2.6vw,44px);display:flex;gap:var(--g);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
 .trilho::-webkit-scrollbar{display:none}
-.trilho::after{content:"";flex:0 0 calc(100vw - var(--m) - var(--last,400px));max-width:60vw}
-.slide{flex:0 0 auto;width:min(calc(var(--hf) * var(--r)),calc(100vw - 2 * var(--m)));scroll-snap-align:start;margin:0}
+.trilho::before,.trilho::after{content:"";flex:0 0 max(1px,calc((var(--cw,100vw) - var(--first,400px)) / 2 - var(--g)))}
+.trilho::after{flex-basis:max(1px,calc((var(--cw,100vw) - var(--last,400px)) / 2 - var(--g)))}
+.slide{flex:0 0 auto;width:min(calc(var(--hf) * var(--r)),calc(100vw - 2 * var(--m)));scroll-snap-align:center;margin:0}
 .slide{opacity:.38;transition:opacity .45s}.slide.on{opacity:1}.slide:not(.on){cursor:pointer}
 .slide img{display:block;width:100%;height:auto;aspect-ratio:var(--r);background:var(--stone)}
 .slide figcaption{padding-top:16px;max-width:56ch}
@@ -349,14 +350,15 @@ som.addEventListener('click',()=>{v.muted=false;v.volume=1;v.currentTime=0;auto=
 const hTr=$('trilho'),hS=[...hTr.children],hT=hS.map((_,k)=>$('t'+k));let hAt=0;
 const hIni=()=>parseFloat(getComputedStyle(hTr).scrollPaddingLeft)||0;
 const hMarca=i=>{hAt=i;hT.forEach((t,k)=>{if(k===i)t.setAttribute('aria-current','true');else t.removeAttribute('aria-current');hS[k].classList.toggle('on',k===i)});$('ant').hidden=i===0;$('prox').hidden=i===hS.length-1};
-const hVai=i=>{i=Math.max(0,Math.min(hS.length-1,i));hTr.scrollTo({left:hS[i].offsetLeft-hIni()});hMarca(i)};
-const hMede=()=>{const im=hS[hAt].querySelector('img');hTr.parentNode.style.setProperty('--imh',im.offsetHeight+'px');hTr.style.setProperty('--last',hS[hS.length-1].offsetWidth+'px')};
-let hRaf;hTr.addEventListener('scroll',()=>{cancelAnimationFrame(hRaf);hRaf=requestAnimationFrame(()=>{const x=hTr.scrollLeft+hIni();let b=0,d=1e9;hS.forEach((s,k)=>{const e=Math.abs(s.offsetLeft-x);if(e<d){d=e;b=k}});if(hTr.scrollLeft>=hTr.scrollWidth-hTr.clientWidth-2&&d>40)b=hS.length-1;if(b!==hAt){hMarca(b);hMede()}})},{passive:true});
+const hVai=i=>{i=Math.max(0,Math.min(hS.length-1,i));hTr.scrollTo({left:hPonto(i)});hMarca(i)};
+const hMede=()=>{const im=hS[hAt].querySelector('img');hTr.parentNode.style.setProperty('--imh',im.offsetHeight+'px');hTr.style.setProperty('--last',hS[hS.length-1].offsetWidth+'px');hTr.style.setProperty('--first',hS[0].offsetWidth+'px');hTr.style.setProperty('--cw',hTr.clientWidth+'px')};
+const hPonto=k=>{const s=hS[k];return s.offsetLeft-(hTr.clientWidth-s.offsetWidth)/2};
+let hRaf;hTr.addEventListener('scroll',()=>{cancelAnimationFrame(hRaf);hRaf=requestAnimationFrame(()=>{let b=0,d=1e9;hS.forEach((_,k)=>{const e=Math.abs(hPonto(k)-hTr.scrollLeft);if(e<d){d=e;b=k}});if(b!==hAt){hMarca(b);hMede()}})},{passive:true});
 hT.forEach((t,i)=>t.addEventListener('click',()=>hVai(i)));hS.forEach((s,i)=>s.addEventListener('click',()=>{if(i!==hAt)hVai(i)}));
 $('prox').addEventListener('click',()=>{hVai(hAt+1);if($('prox').hidden)$('ant').focus()});
 $('ant').addEventListener('click',()=>{hVai(hAt-1);if($('ant').hidden)$('prox').focus()});
 hTr.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();hVai(hAt+d)}});
-addEventListener('resize',hMede);addEventListener('load',hMede);hMede();hMarca(0);
+const hAjusta=()=>{hMede();hTr.scrollTo({left:hPonto(hAt),behavior:'instant'})};addEventListener('resize',hAjusta);addEventListener('load',hAjusta);hMede();hMarca(0);
 
 // Navegação: menu do celular e seção atual em destaque
 const m=$('menu'),gav=$('gaveta'),abre=o=>{gav.hidden=!o;m.setAttribute('aria-expanded',o)};
