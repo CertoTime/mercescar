@@ -134,6 +134,7 @@ img.selo{width:clamp(56px,4.6vw,78px);height:auto;display:block}
 #som .ic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#17191b;border:1.5px solid rgba(255,255,255,.9);animation:somPulsa 1.8s ease-in-out infinite;position:relative;z-index:1}
 #som .tx{background:#17191b;border:1.5px solid rgba(255,255,255,.9);border-left:0;height:44px;display:flex;align-items:center;padding:0 18px 0 22px;margin-left:-14px;margin-bottom:4px;border-radius:0 999px 999px 0}
 #som:hover .tx,#som:hover .ic{background:#000}
+#tocar{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;background:rgba(0,0,0,.25);border:0;color:#fff;cursor:pointer}#tocar[hidden]{display:none}#tocar .ic{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:#17191b;border:1.5px solid rgba(255,255,255,.9);padding-left:4px}.tela video{cursor:pointer}
 @keyframes somPulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){#som .ic{animation:none}}
 #filme :focus-visible{outline-color:#fff}#som:focus-visible{outline-offset:-6px}
@@ -282,7 +283,7 @@ footer :focus-visible{outline-color:#fff}
 
 <section id="filme"><div class="in cine">
  <h2>Uma família, um ofício, uma marca</h2>
- <div class="tela moldura"><video id="video" muted playsinline preload="metadata" controls aria-label="Filme com a história da Mercescar, de 1958 até hoje"></video><button id="som" type="button" aria-label="Toque para ouvir o filme com som"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></span><span class="tx">Toque para ouvir</span></button></div>
+ <div class="tela moldura"><video id="video" muted playsinline preload="metadata" aria-label="Filme com a história da Mercescar, de 1958 até hoje"></video><button id="tocar" type="button" aria-label="Continuar o filme" hidden><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button><button id="som" type="button" aria-label="Toque para ouvir o filme com som"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></span><span class="tx">Toque para ouvir</span></button></div>
 </div></section>
 
 <section id="servicos" class="mos">
@@ -356,6 +357,14 @@ const hOlho=new IntersectionObserver(([x])=>{hVisto=x.isIntersecting;
 hOlho.observe(hv);
 hv.addEventListener('pause',()=>{if(hVisto&&!hv.ended)hAuto=false});
 hv.addEventListener('volumechange',hSomUi);
+const htoc=document.getElementById('tocar');
+hv.addEventListener('click',()=>{if(!hv.muted&&!hv.paused)hv.pause()});
+hv.addEventListener('pause',()=>{htoc.hidden=hv.ended?true:false});hv.addEventListener('play',()=>{htoc.hidden=true});hv.addEventListener('ended',()=>{htoc.hidden=false});
+htoc.addEventListener('click',()=>{if(hv.ended)hv.currentTime=0;hAuto=true;hPlay()});
+// Ao atualizar a página: sempre voltar para o início
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+scrollTo(0,0);addEventListener('pageshow',()=>scrollTo(0,0));addEventListener('load',()=>setTimeout(()=>scrollTo(0,0),0));
 hsom.addEventListener('click',()=>{hv.muted=false;hv.volume=1;hv.currentTime=0;hAuto=true;hPlay()});
 // História: carrossel; a barra dos anos acompanha a foto que está à frente
 const hTr=$('trilho'),hS=[...hTr.children],hT=hS.map((_,k)=>$('t'+k));let hAt=0;
