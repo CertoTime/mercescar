@@ -70,6 +70,8 @@ h1 span{display:block;white-space:nowrap}
 /* abertura centralizada: sobretítulo, título, filete prata, frase, ações e convite para rolar */
 .abre{align-items:center;text-align:center;padding-bottom:clamp(118px,15svh,140px)}
 .abre .sob{font-size:15px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--silver);margin-bottom:clamp(16px,2svh,24px)}
+.abre .sob{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:0 .5em}
+.ano{font:400 clamp(30px,2.6vw,42px)/1 Marcellus,Georgia,serif;letter-spacing:.06em;color:#fff;text-transform:none}
 .orn{display:flex;align-items:center;gap:14px;margin-top:clamp(20px,2.6svh,30px);color:var(--silver)}
 .orn::before,.orn::after{content:"";width:clamp(48px,6vw,90px);height:1px;background:currentColor}
 .orn i{display:block;width:7px;height:7px;border:1px solid currentColor;transform:rotate(45deg)}
@@ -191,7 +193,7 @@ footer :focus-visible{outline-color:#fff}
  .foto{order:-1;grid-column:1/-1;height:clamp(210px,34svh,300px)}.foto img{object-position:50% 76%}
  .abre{grid-column:1/-1;padding-block:30px 40px}
  h1{font-size:clamp(31px,9.9vw,52px)}.abre .sub{margin-top:14px;font-size:20px}.acts{margin-top:22px}
- .abre .sob{font-size:13px;letter-spacing:.2em}.rolar{display:none}
+ .abre .sob{font-size:13px;letter-spacing:.2em}.ano{font-size:30px}.rolar{display:none}
  #casa .c5{order:-1;grid-column:1/-1}#casa .c4,#casa .c3{grid-column:span 6;height:auto}
  #casa .c4{padding:18px 16px 18px 20px}#casa dt{font-size:27px}#casa dd{font-size:16px;line-height:1.4}
  #historia{grid-template-rows:none}
@@ -236,7 +238,7 @@ footer :focus-visible{outline-color:#fff}
 <main id="conteudo">
 <section id="inicio" class="mos">
  <div class="p pt e c7 abre">
-  <p class="sob">Tradição de família desde 1984</p>
+  <p class="sob">Tradição de família desde <b class="ano">1984</b></p>
   <h1><span>O cuidado que</span> <span>atravessa gerações</span></h1>
   <span class="orn" aria-hidden="true"><i></i></span>
   <p class="sub">Oficina familiar especializada em <span class="nw">Mercedes-Benz</span>, em Moema, São Paulo.</p>
