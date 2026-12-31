@@ -161,6 +161,7 @@ img.selo{width:clamp(56px,4.6vw,78px);height:auto;display:block}
 .svc{grid-column:1/-1;position:relative}.svc .seta{top:calc(22px + var(--imh,180px) / 2)}.svc .ant{left:10px}.svc .prox{right:10px}.svc .seta{background:#17191b;border-color:rgba(255,255,255,.9);opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 @media(min-width:701px){.svc .seta{display:none!important}}
 @media(max-width:700px){#servicos .sv-top{padding:30px 20px 0}}
+@media(max-width:700px){#confianca .nota,#confianca .mapa{grid-column:1/-1}#confianca .mapa{min-height:300px}}
 #servicos .sv-top{position:relative;color:#fff;background:#17191b url(img/galpao.webp) center 68%/cover;padding:clamp(64px,7vw,112px) var(--m)}#servicos .sv-top::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,25,27,.94) 0%,rgba(23,25,27,.8) 42%,rgba(23,25,27,.3) 100%)}#servicos .sv-top>*{position:relative}#servicos .sv-top p{color:#e6e6e6}@media(max-width:700px){#servicos .sv-top{padding:46px 20px}#servicos .sv-top::before{background:rgba(23,25,27,.78)}}
 
 /* confiança */
@@ -171,6 +172,8 @@ blockquote{margin:0}
 .nota b{font:400 clamp(76px,9vw,140px)/.9 Marcellus,Georgia,serif}
 .nota p{margin-top:20px}
 .vol img{object-position:46% 50%}
+.mapa{position:relative;min-height:clamp(340px,34vw,520px);background:#e9e7e2}.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.35) contrast(1.05)}
+.nota .est{display:block;font-size:clamp(22px,1.8vw,28px);letter-spacing:4px;margin-bottom:10px;background:linear-gradient(90deg,#d4a017 96%,#d9d6cf 96%);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content}.nota{border-top:1px solid #e6e3dc}
 #confianca dl{margin:24px 0 0}
 #confianca dl div{border-top:1px solid var(--line);padding:14px 0}
 #confianca dt{font:400 20px/1.3 Marcellus,Georgia,serif}#confianca dd{margin:3px 0 0;color:var(--soft)}
@@ -303,8 +306,8 @@ footer :focus-visible{outline-color:#fff}
 <section id="confianca" class="mos">
  <div class="im c6 estr"><img src="img/equipe-servico.webp" alt="Equipe da oficina, de macacão, reunida em volta de um Mercedes-Benz com o capô aberto, em foto de época" width="1381" height="1139" loading="lazy"></div>
  <div class="p pt d c6 cita"><blockquote><p class="ser">A Mercescar “investe maciçamente em treinamento dos funcionários”.</p><cite>Revista O Mecânico, 29 de fevereiro de 2008<br><a class="lk" href="https://omecanico.com.br/materia-reparadores-fazem-balanco-de-2007/" target="_blank" rel="noopener">Ler a reportagem</a></cite></blockquote></div>
- <div class="p pr e c4 nota"><b>4,8</b><p>de 5 no Google, em 49 avaliações. Clientes destacam a atenção aos detalhes, o atendimento e a honestidade nos orçamentos.</p><a class="lk" href="https://www.google.com/maps/search/?api=1&query=Centro+Automotivo+Mercescar+S%C3%A3o+Paulo&query_place_id=ChIJH4_qLg1azpQRT4ZbPzzXUJg" target="_blank" rel="noopener">Ler as avaliações</a></div>
- <div class="im c4 vol"><img src="img/volante.webp" alt="Volante marfim e painel de um Mercedes-Benz clássico" loading="lazy"></div>
+ <div class="p br e c4 nota"><span class="est" aria-label="Nota 4,8 de 5">★★★★★</span><b>4,8</b><p>de 5 no Google, em 49 avaliações. Clientes destacam a atenção aos detalhes, o atendimento e a honestidade nos orçamentos.</p><a class="lk" href="https://www.google.com/maps/search/?api=1&query=Centro+Automotivo+Mercescar+S%C3%A3o+Paulo&query_place_id=ChIJH4_qLg1azpQRT4ZbPzzXUJg" target="_blank" rel="noopener">Ler as avaliações</a></div>
+ <div class="im c4 vol mapa"><iframe src="https://www.google.com/maps?q=Centro+Automotivo+Mercescar,+Av.+dos+Imar%C3%A9s,+759,+S%C3%A3o+Paulo&hl=pt-BR&z=16&output=embed" title="Mapa do Google com a localização da Mercescar" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
  <div class="p br d c4 fatos"><h2>A reputação de quem permanece</h2><dl><div><dt>Diagnóstico informatizado</dt><dd>Investigação das falhas com apoio de equipamento.</dd></div><div><dt>Oficina ZF [pro]Tech</dt><dd>Integrante da rede de oficinas da ZF Aftermarket.</dd></div><div><dt>O padrão da montadora</dt><dd>Manutenção alinhada às recomendações do fabricante.</dd></div></dl></div>
 </section>
 
