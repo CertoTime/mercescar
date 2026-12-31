@@ -100,6 +100,9 @@ h1 span{display:block;white-space:nowrap}
 #historia{grid-template-rows:auto 1fr}
 .album{grid-area:1/1/3/6;min-height:clamp(560px,46vw,720px)}
 .album figure{transition:opacity .5s,visibility .5s}
+.album .deitada .foto-ep{object-fit:contain}
+.album .fundo{filter:blur(22px) brightness(.55);transform:scale(1.15)}
+.album .fabrica img{object-position:50% 22%}
 .album figcaption{position:absolute;left:0;bottom:0;background:#fff;padding:11px 20px 11px var(--m);font-size:15px}
 .linha{grid-column:6/13}
 .anos{display:grid;grid-template-columns:repeat(4,1fr);margin-top:36px;border-bottom:1px solid var(--soft)}
@@ -205,7 +208,7 @@ footer :focus-visible{outline-color:#fff}
  #casa .c4{padding:18px 16px 18px 20px}#casa dt{font-size:27px}#casa dd{font-size:16px;line-height:1.4}
  #historia{grid-template-rows:none}
  .linha{grid-area:1/1/2/13;padding-inline:20px}
- .album{grid-area:2/1/3/13;min-height:0;height:350px}
+ .album{grid-area:2/1/3/13;min-height:0;height:350px}.album .deitada .foto-ep{object-fit:cover}.album .fundo{display:none}
  .epocas{grid-area:3/1/4/11;padding-inline:20px}.selo{grid-area:3/11/4/13;padding:8px}.selo img{width:46px}
  .anos{margin-top:26px;grid-template-columns:repeat(4,auto)}.anos button{padding:12px 0 14px;font-size:20px}
  #filme{padding-block:20px 28px}
@@ -262,7 +265,7 @@ footer :focus-visible{outline-color:#fff}
 </section>
 
 <section id="historia" class="mos">
- <div class="im album"><figure id="f0"><img src="img/fabrica.webp" alt="Grupo de funcionários diante do edifício da fábrica, em foto de época" width="876" height="906"></figure><figure id="f1" data-off><img src="img/mecanico.webp" alt="Mecânico montando um conjunto de transmissão, em foto de época" width="786" height="906"></figure><figure id="f2" data-off><img src="img/oficina.webp" alt="Quatro profissionais da Mercescar ao lado de um Mercedes na antiga oficina" width="1035" height="775"></figure><figure id="f3" data-off><img src="img/atual.webp" alt="Interior atual da oficina Mercescar, com veículos no elevador e em atendimento" width="756" height="888"></figure><button type="button" class="seta ant" id="ant" aria-label="Foto anterior" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="seta prox" id="prox" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div class="im album"><figure id="f0" class="fabrica"><img class="foto-ep" src="img/fabrica.webp" alt="Grupo de funcionários diante do edifício da fábrica, em foto de época" width="1233" height="1275"></figure><figure id="f1" class="mecanico" data-off><img class="foto-ep" src="img/mecanico.webp" alt="Jovem mecânico trabalhando em um diferencial aberto, em foto de época" width="1168" height="1346"></figure><figure id="f2" class="oficina deitada" data-off><img class="fundo" src="img/oficina.webp" alt="" aria-hidden="true"><img class="foto-ep" src="img/oficina.webp" alt="Quatro profissionais da Mercescar ao lado de um Mercedes na antiga oficina" width="1450" height="1085"></figure><figure id="f3" class="atual" data-off><img class="foto-ep" src="img/atual.webp" alt="Equipe da Mercescar atendendo um Mercedes preto de capô aberto na oficina atual" width="1122" height="1402"></figure><button type="button" class="seta ant" id="ant" aria-label="Foto anterior" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="seta prox" id="prox" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
  <div class="p br d linha"><h2>Antes de cuidar de Mercedes, aprendemos com quem as construía</h2><div class="anos" role="tablist" aria-label="Épocas da Mercescar"><button type="button" role="tab" id="t0" aria-controls="p0" aria-selected="true">1958</button><button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex=-1>1973</button><button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex=-1>Anos 80</button><button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex=-1>Hoje</button></div></div>
  <div class="p br epocas"><div class="epoca" role="tabpanel" id="p0" aria-labelledby="t0"><h3>A fábrica</h3><p>Pedro Mian trabalha na Mercedes-Benz do Brasil até 1973. Estuda no SENAI ligado à própria fábrica e se forma mecânico, conhecendo por dentro os automóveis que cuidaria pelo resto da vida.</p></div><div class="epoca" role="tabpanel" id="p1" aria-labelledby="t1" data-off><h3>As concessionárias</h3><p>Leva a experiência para as concessionárias da capital paulista, onde passa mais de 13 anos à frente de oficina.</p></div><div class="epoca" role="tabpanel" id="p2" aria-labelledby="t2" data-off><h3>Nasce a Mercescar</h3><p>Toda essa bagagem dá origem à oficina da família, em Moema, dedicada aos automóveis Mercedes-Benz. A tradição da casa conta desde 1984.</p></div><div class="epoca" role="tabpanel" id="p3" aria-labelledby="t3" data-off><h3>De pai para filhos</h3><p>A família segue à frente, com diagnóstico informatizado e o mesmo foco técnico. O ofício é o mesmo; o equipamento acompanha cada nova geração de Mercedes.</p></div></div>
  <div class="p br selo"><img src="img/logo-preto.svg" alt="" width="110" height="115"></div>
