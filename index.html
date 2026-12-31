@@ -376,14 +376,28 @@ scrollTo(0,0);addEventListener('pageshow',()=>scrollTo(0,0));addEventListener('l
 hsom.addEventListener('click',()=>{hv.muted=false;hv.volume=1;hv.currentTime=0;hAuto=true;hPlay()});
 // Zoom: sem zoom com dois toques; pinça com dois dedos aproxima e, ao soltar, volta ao normal
 document.documentElement.style.touchAction='pan-x pan-y';
-['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+
 let zUlt=0;document.addEventListener('touchend',e=>{if(e.touches.length)return;const ag=Date.now();if(ag-zUlt<320&&!e.target.closest('a,button,input,select,textarea,label,video'))e.preventDefault();zUlt=ag},{passive:false});
 {const zM=document.querySelector('main');let z0=0,zC=null,zS=1;
 const zD=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY),zP=t=>({x:(t[0].clientX+t[1].clientX)/2,y:(t[0].clientY+t[1].clientY)/2});
 document.addEventListener('touchstart',e=>{if(e.touches.length!==2)return;z0=zD(e.touches);zC=zP(e.touches);const r=zM.getBoundingClientRect();zM.style.transition='none';zM.style.transformOrigin=`${zC.x-r.left}px ${zC.y-r.top}px`;zM.style.willChange='transform'},{passive:true});
 document.addEventListener('touchmove',e=>{if(e.touches.length!==2||!z0)return;e.preventDefault();const c=zP(e.touches);zS=Math.min(4,Math.max(1,zD(e.touches)/z0));zM.style.transform=`translate(${c.x-zC.x}px,${c.y-zC.y}px) scale(${zS})`},{passive:false});
 const zFim=e=>{if(!z0||e.touches.length>=2)return;z0=0;zS=1;zM.style.transition='transform .3s ease';zM.style.transform='';setTimeout(()=>{if(!z0){zM.style.willChange='';zM.style.transition=''}},320)};
-document.addEventListener('touchend',zFim,{passive:true});document.addEventListener('touchcancel',zFim,{passive:true})}
+document.addEventListener('touchend',zFim,{passive:true});document.addEventListener('touchcancel',zFim,{passive:true})
+// Pinça do trackpad (Chrome/Edge no computador): ctrl+roda
+const zAp=(sc,x,y)=>{const r=zM.getBoundingClientRect();if(zM.style.transition!=='none'){zM.style.transition='none';zM.style.transformOrigin=`${x-r.left}px ${y-r.top}px`}zM.style.transform=`scale(${sc})`};
+const zVolta=()=>{zS=1;zM.style.transition='transform .3s ease';zM.style.transform='';setTimeout(()=>{zM.style.transition=''},320)};
+let zW=null;addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();zS=Math.min(4,Math.max(1,zS*Math.exp(-e.deltaY/120)));zAp(zS,e.clientX,e.clientY);clearTimeout(zW);zW=setTimeout(zVolta,260)},{passive:false});
+// Safari (Mac e iPhone): gestos de pinça
+let zG={x:0,y:0};document.addEventListener('gesturestart',e=>{e.preventDefault();zG={x:e.clientX||innerWidth/2,y:e.clientY||innerHeight/2};zM.style.transition=''},{passive:false});
+document.addEventListener('gesturechange',e=>{e.preventDefault();if(z0)return;zS=Math.min(4,Math.max(1,e.scale));zAp(zS,zG.x,zG.y)},{passive:false});
+document.addEventListener('gestureend',e=>{e.preventDefault();if(!z0)zVolta()},{passive:false});
+// Se o zoom do próprio aparelho acontecer mesmo assim, devolve ao normal ao soltar
+const zMeta=document.querySelector('meta[name=viewport]'),zOrig=zMeta.content;
+const zReset=()=>{if(!window.visualViewport||visualViewport.scale<=1.01)return;zMeta.content='width=device-width,initial-scale=1,maximum-scale=1';setTimeout(()=>{zMeta.content=zOrig},350)};
+document.addEventListener('touchend',e=>{if(!e.touches.length)setTimeout(zReset,60)},{passive:true});
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>{clearTimeout(zW);zW=setTimeout(()=>{if(!z0)zReset()},400)});
+}
 // Serviços: setas do carrossel no celular
 const sL=document.getElementById('lista'),sA=document.getElementById('svAnt'),sP=document.getElementById('svProx');
 const sStep=()=>{const c=sL.children;return c.length>1?c[1].offsetLeft-c[0].offsetLeft:sL.clientWidth};
