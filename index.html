@@ -97,30 +97,28 @@ h1 span{display:block;white-space:nowrap}
 #casa dl div{padding:13px 0;border-top:1px solid #4b5157}#casa dl div:first-child{border:0}
 #casa dt{font:400 32px/1.1 Marcellus,Georgia,serif;color:#c9a45c}#casa dd{margin:4px 0 0}
 
-#historia{grid-template-rows:auto 1fr}
-.album{grid-area:1/1/3/6;min-height:clamp(560px,46vw,720px)}
-.album figure{transition:opacity .5s,visibility .5s}
-.album .deitada .foto-ep{object-fit:contain}
-.album .fundo{filter:blur(22px) brightness(.55);transform:scale(1.15)}
-.album .fabrica img{object-position:50% 22%}
-.album figcaption{position:absolute;left:0;bottom:0;background:#fff;padding:11px 20px 11px var(--m);font-size:15px}
-.linha{grid-column:6/13}
-.anos{display:grid;grid-template-columns:repeat(4,1fr);margin-top:36px;border-bottom:1px solid var(--soft)}
-.anos button{background:none;border:0;padding:14px 0 16px;text-align:left;font:400 clamp(20px,2vw,30px)/1.1 Marcellus,Georgia,serif;color:#41474c;cursor:pointer;margin-bottom:-1px;border-bottom:4px solid transparent;transition:color .2s,border-color .2s}
-.anos button:hover{color:#000}
-.anos button[aria-selected=true]{color:#000;border-color:var(--ink)}
-.epocas{grid-column:6/11;display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch}
-.epoca{grid-area:1/1;align-self:center;transition:opacity .45s,visibility .45s}
-[data-off]{opacity:0;visibility:hidden}
-.epoca p{margin-top:14px;font-size:19px;max-width:44ch}
-.epoca h3{font-size:clamp(27px,2.6vw,38px)}
-.linha,.epocas,.selo{color:#000}.anos button,.anos button:hover,.anos button[aria-selected=true]{color:#a8802c}.anos button[aria-selected=true]{border-color:#a8802c}
-.seta{position:absolute;top:50%;z-index:2;width:46px;height:46px;margin-top:-23px;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(23,25,27,.32);color:#fff;cursor:pointer;opacity:.75;transition:opacity .2s,background .2s}
-.seta:hover,.seta:focus-visible{opacity:1;background:rgba(23,25,27,.6)}.seta:focus-visible{outline-color:#fff}
-.seta[hidden]{display:none}.ant{left:16px}.prox{right:16px}
+:root{--hf:clamp(220px,calc(100svh - 445px),560px)}
+#historia{background:#fff;color:#000;padding-block:clamp(40px,4.4vw,72px) clamp(36px,4vw,64px)}
+.hist-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+.hist-top h2{max-width:none;font-size:clamp(28px,2.9vw,46px);line-height:1.15}
+img.selo{width:clamp(56px,4.6vw,78px);height:auto;display:block}
+.anos{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(20px,2.6vw,34px);border-bottom:1px solid var(--soft)}
+.anos button{background:none;border:0;padding:14px 0 16px;text-align:left;font:400 clamp(20px,2vw,30px)/1.1 Marcellus,Georgia,serif;color:#a8802c;cursor:pointer;margin-bottom:-1px;border-bottom:4px solid transparent;transition:border-color .25s}
+.anos button[aria-current=true]{border-color:#a8802c}
+.carro{position:relative;margin-top:clamp(20px,2.2vw,32px)}
+.trilho{display:flex;gap:clamp(18px,2.6vw,44px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-inline:var(--m);scroll-padding-inline:var(--m);scrollbar-width:none;overscroll-behavior-x:contain}
+.trilho::-webkit-scrollbar{display:none}
+.trilho::after{content:"";flex:0 0 calc(100vw - var(--m) - var(--last,400px));max-width:60vw}
+.slide{flex:0 0 auto;width:min(calc(var(--hf) * var(--r)),calc(100vw - 2 * var(--m)));scroll-snap-align:start;margin:0}
+.slide{opacity:.38;transition:opacity .45s}.slide.on{opacity:1}.slide:not(.on){cursor:pointer}
+.slide img{display:block;width:100%;height:auto;aspect-ratio:var(--r);background:var(--stone)}
+.slide figcaption{padding-top:16px;max-width:56ch}
+.slide h3{font-size:clamp(24px,2.2vw,34px)}
+.slide p{margin-top:10px;font-size:18px;line-height:1.55}
+.seta{position:absolute;top:calc(var(--imh,300px) / 2);z-index:2;width:46px;height:46px;margin-top:-23px;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(23,25,27,.38);color:#fff;cursor:pointer;opacity:.8;transition:opacity .2s,background .2s}
+.seta:hover,.seta:focus-visible{opacity:1;background:rgba(23,25,27,.65)}.seta:focus-visible{outline-color:#fff}
+.seta[hidden]{display:none}.ant{left:calc(var(--m) + 14px)}.prox{right:calc(var(--m) + 14px)}
 .seta svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.selo{grid-column:11/13;align-items:center;padding:20px}
-.selo img{width:min(110px,70%);height:auto}
 
 /* filme: o tamanho segue a altura da janela, para caber inteiro com sobra */
 #filme{background:var(--ink);color:#fff;padding-block:48px}#filme .in{max-width:none}
@@ -206,11 +204,11 @@ footer :focus-visible{outline-color:#fff}
  .abre .sob{font-size:13px;letter-spacing:.2em}.ano{font-size:22px}.rolar{display:none}
  #casa .c5{order:-1;grid-column:1/-1}#casa .c4,#casa .c3{grid-column:span 6;height:auto}
  #casa .c4{padding:18px 16px 18px 20px}#casa dt{font-size:27px}#casa dd{font-size:16px;line-height:1.4}
- #historia{grid-template-rows:none}
- .linha{grid-area:1/1/2/13;padding-inline:20px}
- .album{grid-area:2/1/3/13;min-height:0;height:350px}.album .deitada .foto-ep{object-fit:cover}.album .fundo{display:none}
- .epocas{grid-area:3/1/4/11;padding-inline:20px}.selo{grid-area:3/11/4/13;padding:8px}.selo img{width:46px}
- .anos{margin-top:26px;grid-template-columns:repeat(4,auto)}.anos button{padding:12px 0 14px;font-size:20px}
+ #historia{padding-block:40px 36px}
+ :root{--hf:clamp(200px,calc(100svh - 470px),440px)}img.selo{width:48px}
+ .slide{width:min(calc(var(--hf) * var(--r)),calc(100vw - 56px))}
+ .anos{margin-top:22px;grid-template-columns:repeat(4,auto)}.anos button{padding:12px 0 14px;font-size:20px}
+ .slide p{font-size:17px}.seta{width:40px;height:40px;margin-top:-20px}
  #filme{padding-block:20px 28px}
  .cine{display:block}
  .cine h2{font-size:clamp(17px,5.5vw,25px);line-height:28px;white-space:nowrap;text-align:center}
@@ -232,7 +230,7 @@ footer :focus-visible{outline-color:#fff}
  .barra a{display:grid;place-items:center;min-height:58px;font-size:16px;font-weight:600;text-decoration:none;border-left:1px solid #4b5157}
  .barra a:first-child{border:0}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.foto img,.abre>*,.rolar span{animation:none}.epoca,.btn,.album figure{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.foto img,.abre>*,.rolar span{animation:none}.btn{transition:none}.trilho{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -264,12 +262,15 @@ footer :focus-visible{outline-color:#fff}
  <div class="im c3"><img src="img/equipe.webp" alt="Equipe reunida na entrada de uma oficina, ao lado de um Mercedes, em foto de época" loading="lazy"></div>
 </section>
 
-<section id="historia" class="mos">
- <div class="im album"><figure id="f0" class="fabrica"><img class="foto-ep" src="img/fabrica.webp" alt="Grupo de funcionários diante do edifício da fábrica, em foto de época" width="1233" height="1275"></figure><figure id="f1" class="mecanico" data-off><img class="foto-ep" src="img/mecanico.webp" alt="Jovem mecânico trabalhando em um diferencial aberto, em foto de época" width="1168" height="1346"></figure><figure id="f2" class="oficina deitada" data-off><img class="fundo" src="img/oficina.webp" alt="" aria-hidden="true"><img class="foto-ep" src="img/oficina.webp" alt="Quatro profissionais da Mercescar ao lado de um Mercedes na antiga oficina" width="1450" height="1085"></figure><figure id="f3" class="atual" data-off><img class="foto-ep" src="img/atual.webp" alt="Equipe da Mercescar atendendo um Mercedes preto de capô aberto na oficina atual" width="1122" height="1402"></figure><button type="button" class="seta ant" id="ant" aria-label="Foto anterior" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="seta prox" id="prox" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
- <div class="p br d linha"><h2>Antes de cuidar de Mercedes, aprendemos com quem as construía</h2><div class="anos" role="tablist" aria-label="Épocas da Mercescar"><button type="button" role="tab" id="t0" aria-controls="p0" aria-selected="true">1958</button><button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex=-1>1973</button><button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex=-1>Anos 80</button><button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex=-1>Hoje</button></div></div>
- <div class="p br epocas"><div class="epoca" role="tabpanel" id="p0" aria-labelledby="t0"><h3>A fábrica</h3><p>Pedro Mian trabalha na Mercedes-Benz do Brasil até 1973. Estuda no SENAI ligado à própria fábrica e se forma mecânico, conhecendo por dentro os automóveis que cuidaria pelo resto da vida.</p></div><div class="epoca" role="tabpanel" id="p1" aria-labelledby="t1" data-off><h3>As concessionárias</h3><p>Leva a experiência para as concessionárias da capital paulista, onde passa mais de 13 anos à frente de oficina.</p></div><div class="epoca" role="tabpanel" id="p2" aria-labelledby="t2" data-off><h3>Nasce a Mercescar</h3><p>Toda essa bagagem dá origem à oficina da família, em Moema, dedicada aos automóveis Mercedes-Benz. A tradição da casa conta desde 1984.</p></div><div class="epoca" role="tabpanel" id="p3" aria-labelledby="t3" data-off><h3>De pai para filhos</h3><p>A família segue à frente, com diagnóstico informatizado e o mesmo foco técnico. O ofício é o mesmo; o equipamento acompanha cada nova geração de Mercedes.</p></div></div>
- <div class="p br selo"><img src="img/logo-preto.svg" alt="" width="110" height="115"></div>
-</section>
+<section id="historia"><div class="in hist-top">
+ <h2>Antes de cuidar de Mercedes, aprendemos com quem as construía</h2>
+ <img class="selo" src="img/logo-preto.svg" alt="" width="96" height="101">
+ <div class="anos" aria-label="Épocas da Mercescar"><button type="button" id="t0" aria-controls="p0" aria-current="true">1958</button><button type="button" id="t1" aria-controls="p1">1973</button><button type="button" id="t2" aria-controls="p2">Anos 80</button><button type="button" id="t3" aria-controls="p3">Hoje</button></div>
+</div>
+<div class="carro" role="region" aria-label="Fotos e história de cada época">
+ <div class="trilho" id="trilho" tabindex="0"><figure class="slide" id="p0" style="--r:0.9671"><img src="img/fabrica.webp" alt="Grupo de funcionários diante do edifício da fábrica, em foto de época" width="1233" height="1275"><figcaption><h3>1958 · A fábrica</h3><p>Pedro Mian trabalha na Mercedes-Benz do Brasil até 1973. Estuda no SENAI ligado à própria fábrica e se forma mecânico, conhecendo por dentro os automóveis que cuidaria pelo resto da vida.</p></figcaption></figure><figure class="slide" id="p1" style="--r:0.8678"><img src="img/mecanico.webp" alt="Jovem mecânico trabalhando em um diferencial aberto, em foto de época" width="1168" height="1346" loading="lazy"><figcaption><h3>1973 · As concessionárias</h3><p>Leva a experiência para as concessionárias da capital paulista, onde passa mais de 13 anos à frente de oficina.</p></figcaption></figure><figure class="slide" id="p2" style="--r:1.3364"><img src="img/oficina.webp" alt="Quatro profissionais da Mercescar ao lado de um Mercedes na antiga oficina" width="1450" height="1085" loading="lazy"><figcaption><h3>Anos 80 · Nasce a Mercescar</h3><p>Toda essa bagagem dá origem à oficina da família, em Moema, dedicada aos automóveis Mercedes-Benz. A tradição da casa conta desde 1984.</p></figcaption></figure><figure class="slide" id="p3" style="--r:0.8003"><img src="img/atual.webp" alt="Equipe da Mercescar atendendo um Mercedes preto de capô aberto na oficina atual" width="1122" height="1402" loading="lazy"><figcaption><h3>Hoje · De pai para filhos</h3><p>A família segue à frente, com diagnóstico informatizado e o mesmo foco técnico. O ofício é o mesmo; o equipamento acompanha cada nova geração de Mercedes.</p></figcaption></figure></div>
+ <button type="button" class="seta ant" id="ant" aria-label="Época anterior" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="seta prox" id="prox" aria-label="Próxima época"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div></section>
 
 <section id="filme"><div class="in cine">
  <h2>Uma família, um ofício, uma marca</h2>
@@ -344,12 +345,18 @@ v.addEventListener('pause',()=>{if(visto&&!v.ended)auto=false});
 v.addEventListener('volumechange',()=>{som.hidden=!v.muted;som.style.display=v.muted?'':'none'});
 som.addEventListener('click',()=>{v.muted=false;v.volume=1;v.currentTime=0;auto=true;play()});
 
-// História: uma época por vez, também com as setas do teclado
-const T=[...document.querySelectorAll('[role=tab]')];let at=0;const vai=(i,f)=>{at=i;T.forEach((t,k)=>{const on=k===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;for(const x of 'pf')$(x+k).toggleAttribute('data-off',!on)});$('ant').hidden=i===0;$('prox').hidden=i===T.length-1;if(f)T[i].focus()};
-// Setas na foto: avança e volta; some a da esquerda na primeira e a da direita na última
-$('prox').addEventListener('click',()=>{vai(Math.min(at+1,T.length-1));if($('prox').hidden)$('ant').focus()});
-$('ant').addEventListener('click',()=>{vai(Math.max(at-1,0));if($('ant').hidden)$('prox').focus()});
-T.forEach((t,i)=>{t.addEventListener('click',()=>vai(i));t.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();vai((i+d+4)%4,1)}})});
+// História: carrossel; a barra dos anos acompanha a foto que está à frente
+const hTr=$('trilho'),hS=[...hTr.children],hT=hS.map((_,k)=>$('t'+k));let hAt=0;
+const hIni=()=>parseFloat(getComputedStyle(hTr).scrollPaddingLeft)||0;
+const hMarca=i=>{hAt=i;hT.forEach((t,k)=>{if(k===i)t.setAttribute('aria-current','true');else t.removeAttribute('aria-current');hS[k].classList.toggle('on',k===i)});$('ant').hidden=i===0;$('prox').hidden=i===hS.length-1};
+const hVai=i=>{i=Math.max(0,Math.min(hS.length-1,i));hTr.scrollTo({left:hS[i].offsetLeft-hIni()});hMarca(i)};
+const hMede=()=>{const im=hS[hAt].querySelector('img');hTr.parentNode.style.setProperty('--imh',im.offsetHeight+'px');hTr.style.setProperty('--last',hS[hS.length-1].offsetWidth+'px')};
+let hRaf;hTr.addEventListener('scroll',()=>{cancelAnimationFrame(hRaf);hRaf=requestAnimationFrame(()=>{const x=hTr.scrollLeft+hIni();let b=0,d=1e9;hS.forEach((s,k)=>{const e=Math.abs(s.offsetLeft-x);if(e<d){d=e;b=k}});if(hTr.scrollLeft>=hTr.scrollWidth-hTr.clientWidth-2&&d>40)b=hS.length-1;if(b!==hAt){hMarca(b);hMede()}})},{passive:true});
+hT.forEach((t,i)=>t.addEventListener('click',()=>hVai(i)));hS.forEach((s,i)=>s.addEventListener('click',()=>{if(i!==hAt)hVai(i)}));
+$('prox').addEventListener('click',()=>{hVai(hAt+1);if($('prox').hidden)$('ant').focus()});
+$('ant').addEventListener('click',()=>{hVai(hAt-1);if($('ant').hidden)$('prox').focus()});
+hTr.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();hVai(hAt+d)}});
+addEventListener('resize',hMede);addEventListener('load',hMede);hMede();hMarca(0);
 
 // Navegação: menu do celular e seção atual em destaque
 const m=$('menu'),gav=$('gaveta'),abre=o=>{gav.hidden=!o;m.setAttribute('aria-expanded',o)};
